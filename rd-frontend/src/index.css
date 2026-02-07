@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RD Management System Design System
+   Elegant orchid theme with professional banking aesthetic
+   All colors MUST be HSL
+*/
+
+@layer base {
+  :root {
+    /* Core brand colors - Orchid theme */
+    --background: 300 20% 97%;
+    --foreground: 280 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 280 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 280 30% 15%;
+
+    /* Primary: Rich orchid purple */
+    --primary: 292 65% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft lavender */
+    --secondary: 290 25% 95%;
+    --secondary-foreground: 280 30% 15%;
+
+    /* Muted for subtle backgrounds */
+    --muted: 290 20% 95%;
+    --muted-foreground: 280 15% 45%;
+
+    /* Accent: Warm orchid pink */
+    --accent: 320 70% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 199 89% 48%;
+    --info-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 290 20% 88%;
+    --input: 290 20% 88%;
+    --ring: 292 65% 42%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 292 55% 28%;
+    --sidebar-foreground: 290 20% 95%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 292 55% 28%;
+    --sidebar-accent: 292 50% 38%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 292 45% 35%;
+    --sidebar-ring: 320 70% 55%;
+
+    /* Custom tokens */
+    --table-header: 290 20% 96%;
+    --table-row-hover: 290 15% 98%;
+    --gradient-primary: linear-gradient(135deg, hsl(292 65% 42%) 0%, hsl(292 55% 28%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(320 70% 55%) 0%, hsl(340 75% 50%) 100%);
+    --shadow-card: 0 4px 6px -1px hsl(280 30% 15% / 0.05), 0 2px 4px -2px hsl(280 30% 15% / 0.05);
+    --shadow-elevated: 0 10px 15px -3px hsl(280 30% 15% / 0.08), 0 4px 6px -4px hsl(280 30% 15% / 0.08);
+  }
+
+  .dark {
+    --background: 280 30% 8%;
+    --foreground: 290 20% 95%;
+
+    --card: 280 30% 12%;
+    --card-foreground: 290 20% 95%;
+
+    --popover: 280 30% 12%;
+    --popover-foreground: 290 20% 95%;
+
+    --primary: 292 60% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 280 25% 18%;
+    --secondary-foreground: 290 20% 95%;
+
+    --muted: 280 25% 18%;
+    --muted-foreground: 290 15% 65%;
+
+    --accent: 320 65% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 280 25% 22%;
+    --input: 280 25% 22%;
+    --ring: 292 60% 55%;
+
+    --sidebar-background: 280 35% 8%;
+    --sidebar-foreground: 290 20% 90%;
+    --sidebar-primary: 320 70% 55%;
+    --sidebar-primary-foreground: 280 35% 8%;
+    --sidebar-accent: 280 30% 18%;
+    --sidebar-accent-foreground: 290 20% 90%;
+    --sidebar-border: 280 25% 20%;
+    --sidebar-ring: 320 70% 55%;
+
+    --table-header: 280 25% 15%;
+    --table-row-hover: 280 25% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Typography scale */
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+
+  h2 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  h3 {
+    @apply text-xl font-semibold;
+  }
+
+  h4 {
+    @apply text-lg font-medium;
+  }
+}
+
+@layer components {
+  /* Dashboard card styles */
+  .dashboard-card {
+    @apply rounded-xl bg-card p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:shadow-[var(--shadow-elevated)];
+  }
+
+  /* Stat card with gradient accent */
+  .stat-card {
+    @apply dashboard-card relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: "";
+    @apply absolute left-0 top-0 h-full w-1 rounded-l-xl;
+    background: var(--gradient-accent);
+  }
+
+  /* Action button card */
+  .action-card {
+    @apply dashboard-card cursor-pointer border-2 border-transparent hover:border-primary/20;
+  }
+
+  /* Table container */
+  .table-container {
+    @apply rounded-xl bg-card shadow-[var(--shadow-card)] overflow-hidden;
+  }
+
+  /* Gradient text */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply mb-8 flex items-center justify-between;
+  }
+
+  /* Status badges */
+  .badge-active {
+    @apply bg-success/10 text-success;
+  }
+
+  .badge-pending {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .badge-closed {
+    @apply bg-muted text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
